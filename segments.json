@@ -1,0 +1,299 @@
+{
+  "title": "消费者行为学期末复习播客",
+  "generated_at": "2026-06-30T21:12:46.345879",
+  "voice": "zh-CN-YunxiNeural",
+  "total_segments": 16,
+  "total_files": 18,
+  "total_duration_seconds": 764.5,
+  "total_duration_display": "12分44秒",
+  "total_size_bytes": 12235680,
+  "total_size_display": "11.67MB",
+  "segments": [
+    {
+      "index": 1,
+      "title": "一、先建立整门课的底层框架",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 49.2,
+      "total_size": 787968,
+      "files": [
+        {
+          "file": "segment-01-00.mp3",
+          "chunk_index": 0,
+          "char_count": 600,
+          "size": 787968,
+          "duration": 49.2
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "title": "二、考试题型与复习优先级",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 32.1,
+      "total_size": 513792,
+      "files": [
+        {
+          "file": "segment-02-00.mp3",
+          "chunk_index": 0,
+          "char_count": 395,
+          "size": 513792,
+          "duration": 32.1
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "title": "第1章 购买、拥有和存在：消费者行为学概述",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 39.1,
+      "total_size": 625968,
+      "files": [
+        {
+          "file": "segment-03-00.mp3",
+          "chunk_index": 0,
+          "char_count": 507,
+          "size": 625968,
+          "duration": 39.1
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "title": "第2章 消费者伦理、市场与地球",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 40.1,
+      "total_size": 642240,
+      "files": [
+        {
+          "file": "segment-04-00.mp3",
+          "chunk_index": 0,
+          "char_count": 493,
+          "size": 642240,
+          "duration": 40.1
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "title": "第3章 感知与意义构建",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 49.8,
+      "total_size": 796464,
+      "files": [
+        {
+          "file": "segment-05-00.mp3",
+          "chunk_index": 0,
+          "char_count": 635,
+          "size": 796464,
+          "duration": 49.8
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "title": "第5章 动机",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 50.1,
+      "total_size": 801360,
+      "files": [
+        {
+          "file": "segment-06-00.mp3",
+          "chunk_index": 0,
+          "char_count": 613,
+          "size": 801360,
+          "duration": 50.1
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "title": "第6章 态度与劝说沟通",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 51.9,
+      "total_size": 831024,
+      "files": [
+        {
+          "file": "segment-07-00.mp3",
+          "chunk_index": 0,
+          "char_count": 685,
+          "size": 831024,
+          "duration": 51.9
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "title": "第9/10章 自我、人格、价值观和生活方式",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 45.3,
+      "total_size": 724896,
+      "files": [
+        {
+          "file": "segment-08-00.mp3",
+          "chunk_index": 0,
+          "char_count": 571,
+          "size": 724896,
+          "duration": 45.3
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "title": "第11章 社会与文化身份",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 45.2,
+      "total_size": 723744,
+      "files": [
+        {
+          "file": "segment-09-00.mp3",
+          "chunk_index": 0,
+          "char_count": 543,
+          "size": 723744,
+          "duration": 45.2
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "title": "第12章 群体如何定义我们",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 47.6,
+      "total_size": 762192,
+      "files": [
+        {
+          "file": "segment-10-00.mp3",
+          "chunk_index": 0,
+          "char_count": 616,
+          "size": 762192,
+          "duration": 47.6
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "title": "第13章 社会阶层和地位",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 49.8,
+      "total_size": 796320,
+      "files": [
+        {
+          "file": "segment-11-00.mp3",
+          "chunk_index": 0,
+          "char_count": 611,
+          "size": 796320,
+          "duration": 49.8
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "title": "第14章 文化",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 47.6,
+      "total_size": 761616,
+      "files": [
+        {
+          "file": "segment-12-00.mp3",
+          "chunk_index": 0,
+          "char_count": 600,
+          "size": 761616,
+          "duration": 47.6
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "title": "四、中文案例题万能分析模板",
+      "total_chunks": 2,
+      "total_files": 2,
+      "total_duration": 67.6,
+      "total_size": 1081152,
+      "files": [
+        {
+          "file": "segment-13-00.mp3",
+          "chunk_index": 0,
+          "char_count": 779,
+          "size": 993312,
+          "duration": 62.1
+        },
+        {
+          "file": "segment-13-01.mp3",
+          "chunk_index": 1,
+          "char_count": 68,
+          "size": 87840,
+          "duration": 5.5
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "title": "五、考前基础自测题",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 48.2,
+      "total_size": 771408,
+      "files": [
+        {
+          "file": "segment-14-00.mp3",
+          "chunk_index": 0,
+          "char_count": 625,
+          "size": 771408,
+          "duration": 48.2
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "title": "六、30个高频概念速背清单",
+      "total_chunks": 2,
+      "total_files": 2,
+      "total_duration": 78.7,
+      "total_size": 1259856,
+      "files": [
+        {
+          "file": "segment-15-00.mp3",
+          "chunk_index": 0,
+          "char_count": 798,
+          "size": 1235088,
+          "duration": 77.2
+        },
+        {
+          "file": "segment-15-01.mp3",
+          "chunk_index": 1,
+          "char_count": 18,
+          "size": 24768,
+          "duration": 1.5
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "title": "七、三轮复习安排",
+      "total_chunks": 1,
+      "total_files": 1,
+      "total_duration": 22.2,
+      "total_size": 355680,
+      "files": [
+        {
+          "file": "segment-16-00.mp3",
+          "chunk_index": 0,
+          "char_count": 274,
+          "size": 355680,
+          "duration": 22.2
+        }
+      ]
+    }
+  ]
+}

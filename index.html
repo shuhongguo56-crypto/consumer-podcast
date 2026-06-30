@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>消费者行为学 复习播客</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #0f0f0f;
+  color: #e8e8e8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 16px 40px;
+}
+.header {
+  text-align: center;
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 400px;
+}
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.header .subtitle {
+  font-size: 13px;
+  color: #888;
+}
+.player-card {
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 24px;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.now-playing {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.now-playing .label {
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.now-playing .title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.4;
+}
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: #333;
+  border-radius: 2px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  position: relative;
+}
+.progress-bar .fill {
+  height: 100%;
+  background: #ff6b35;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s linear;
+}
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 20px;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+.controls button {
+  background: none;
+  border: none;
+  color: #ccc;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.controls button:active { opacity: 0.6; }
+.btn-skip { font-size: 24px; padding: 8px; }
+.btn-play-main {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #ff6b35;
+  color: #fff !important;
+  font-size: 28px;
+  box-shadow: 0 4px 16px rgba(255,107,53,0.4);
+}
+.btn-play-main:active { transform: scale(0.95); }
+.btn-loop {
+  font-size: 20px;
+  padding: 8px;
+  transition: color 0.2s;
+}
+.btn-loop.active { color: #ff6b35; }
+.speed-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.speed-btn {
+  background: #252525;
+  border: 1px solid #333;
+  color: #999;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.speed-btn.active {
+  background: #ff6b35;
+  border-color: #ff6b35;
+  color: #fff;
+}
+.playlist {
+  width: 100%;
+  max-width: 400px;
+}
+.playlist h2 {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+.track-list {
+  list-style: none;
+}
+.track-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  background: #1a1a1a;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s;
+}
+.track-item:active { background: #252525; }
+.track-item.active { background: #252525; }
+.track-item.playing .track-idx { color: #ff6b35; }
+.track-item.playing .track-title { color: #fff; }
+.track-item .track-idx {
+  width: 28px;
+  font-size: 13px;
+  color: #555;
+  flex-shrink: 0;
+}
+.track-item .track-title {
+  flex: 1;
+  font-size: 14px;
+  color: #aaa;
+  margin-left: 8px;
+  line-height: 1.3;
+}
+.track-item .track-dur {
+  font-size: 12px;
+  color: #555;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+.track-item .playing-icon {
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+.eq-bars span {
+  width: 3px;
+  background: #ff6b35;
+  border-radius: 1px;
+  animation: eq 0.8s ease infinite;
+}
+.eq-bars span:nth-child(1) { animation-delay: 0s; height: 6px; }
+.eq-bars span:nth-child(2) { animation-delay: 0.2s; height: 10px; }
+.eq-bars span:nth-child(3) { animation-delay: 0.4s; height: 4px; }
+@keyframes eq {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+.footer {
+  margin-top: 32px;
+  text-align: center;
+  font-size: 11px;
+  color: #444;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>消费者行为学</h1>
+  <div class="subtitle">期末复习播客 · 点开就播 · 循环播放</div>
+</div>
+
+<div class="player-card">
+  <div class="now-playing">
+    <div class="label">正在播放</div>
+    <div class="title" id="nowTitle">点击 ▶ 开始复习</div>
+  </div>
+  <div class="progress-bar" id="progressBar">
+    <div class="fill" id="progressFill"></div>
+  </div>
+  <div class="time-row">
+    <span id="timeCurrent">0:00</span>
+    <span id="timeTotal">0:00</span>
+  </div>
+  <div class="controls">
+    <button class="btn-skip" id="btnPrev" title="上一段">&#9198;</button>
+    <button class="btn-play-main" id="btnPlay" title="播放/暂停">&#9654;</button>
+    <button class="btn-skip" id="btnNext" title="下一段">&#9197;</button>
+    <button class="btn-loop active" id="btnLoop" title="循环播放">&#128256;</button>
+  </div>
+  <div class="speed-row">
+    <button class="speed-btn" data-speed="0.75">0.75x</button>
+    <button class="speed-btn active" data-speed="1">1x</button>
+    <button class="speed-btn" data-speed="1.25">1.25x</button>
+    <button class="speed-btn" data-speed="1.5">1.5x</button>
+  </div>
+</div>
+
+<div class="playlist">
+  <h2>全部章节</h2>
+  <ul class="track-list" id="trackList"></ul>
+</div>
+
+<div class="footer">复习加油，考试顺利！</div>
+
+<script>
+(function() {
+  var DATA = null;
+  var audio = new Audio();
+  var currentSeg = -1;
+  var isPlaying = false;
+  var loopMode = true;
+  var segments = [];
+  var updateTimer = null;
+
+  // Load segments data
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', 'segments.json', true);
+  xhr.onload = function() {
+    if (xhr.status === 200) {
+      DATA = JSON.parse(xhr.responseText);
+      buildPlaylist();
+    }
+  };
+  xhr.send();
+
+  function buildPlaylist() {
+    segments = DATA.segments;
+    var ul = document.getElementById('trackList');
+    ul.innerHTML = '';
+    segments.forEach(function(seg, i) {
+      var li = document.createElement('li');
+      li.className = 'track-item';
+      li.dataset.index = i;
+      var dur = seg.total_duration;
+      var durStr = Math.floor(dur/60) + ':' + String(Math.floor(dur%60)).padStart(2,'0');
+      li.innerHTML =
+        '<span class="track-idx">' + (i+1) + '</span>' +
+        '<span class="track-title">' + esc(seg.title) + '</span>' +
+        '<span class="track-dur">' + durStr + '</span>' +
+        '<span class="playing-icon" style="display:none"><span class="eq-bars"><span></span><span></span><span></span></span></span>';
+      li.addEventListener('click', function() { playSegment(i); });
+      ul.appendChild(li);
+    });
+  }
+
+  function playSegment(index) {
+    if (index < 0 || index >= segments.length) {
+      if (loopMode) {
+        index = 0;
+      } else {
+        stopAll();
+        return;
+      }
+    }
+    currentSeg = index;
+    var seg = segments[index];
+    var file = seg.files[0].file;
+    document.getElementById('nowTitle').textContent = seg.title;
+    audio.src = 'audio/' + file;
+    audio.playbackRate = getCurrentSpeed();
+    audio.play().then(function() {
+      setPlayingState(true);
+    }).catch(function(e) {
+      console.warn('play rejected', e);
+    });
+    updateTrackHighlight();
+    startProgress();
+  }
+
+  function setPlayingState(playing) {
+    isPlaying = playing;
+    document.getElementById('btnPlay').innerHTML = playing ? '&#9646;&#9646;' : '&#9654;';
+  }
+
+  function updateTrackHighlight() {
+    var items = document.querySelectorAll('.track-item');
+    items.forEach(function(li, i) {
+      var icon = li.querySelector('.playing-icon');
+      var idx = li.querySelector('.track-idx');
+      if (i === currentSeg && isPlaying) {
+        li.classList.add('playing');
+        icon.style.display = 'inline-block';
+        idx.style.display = 'none';
+      } else {
+        li.classList.remove('playing');
+        icon.style.display = 'none';
+        idx.style.display = '';
+      }
+    });
+  }
+
+  function startProgress() {
+    if (updateTimer) clearInterval(updateTimer);
+    updateTimer = setInterval(updateProgressUI, 200);
+  }
+
+  function updateProgressUI() {
+    if (!audio.duration) return;
+    var pct = (audio.currentTime / audio.duration) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('timeCurrent').textContent = fmtTime(audio.currentTime);
+    document.getElementById('timeTotal').textContent = fmtTime(audio.duration);
+  }
+
+  function fmtTime(s) {
+    var m = Math.floor(s/60);
+    var sec = Math.floor(s%60);
+    return m + ':' + String(sec).padStart(2,'0');
+  }
+
+  function stopAll() {
+    audio.pause();
+    audio.currentTime = 0;
+    currentSeg = -1;
+    setPlayingState(false);
+    if (updateTimer) clearInterval(updateTimer);
+    document.getElementById('progressFill').style.width = '0%';
+    document.getElementById('nowTitle').textContent = '点击 ▶ 开始复习';
+    updateTrackHighlight();
+  }
+
+  function getCurrentSpeed() {
+    var btn = document.querySelector('.speed-btn.active');
+    return btn ? parseFloat(btn.dataset.speed) : 1;
+  }
+
+  // Play chain: when a segment ends, play chunks within seg, then next seg
+  var currentChunkIdx = 0;
+
+  var origOnended = function() {};
+  audio.addEventListener('ended', function() {
+    var seg = segments[currentSeg];
+    if (!seg) { stopAll(); return; }
+    currentChunkIdx++;
+    if (currentChunkIdx < seg.files.length) {
+      // Play next chunk in same segment
+      audio.src = 'audio/' + seg.files[currentChunkIdx].file;
+      audio.playbackRate = getCurrentSpeed();
+      audio.play();
+    } else {
+      currentChunkIdx = 0;
+      // Move to next segment
+      if (currentSeg < segments.length - 1) {
+        playSegment(currentSeg + 1);
+      } else if (loopMode) {
+        playSegment(0);
+      } else {
+        stopAll();
+      }
+    }
+  });
+
+  // Override playSegment to reset chunk
+  var _origPlaySegment = playSegment;
+  playSegment = function(index) {
+    currentChunkIdx = 0;
+    _origPlaySegment(index);
+  };
+
+  // Controls
+  document.getElementById('btnPlay').addEventListener('click', function() {
+    if (currentSeg < 0) {
+      playSegment(0);
+    } else if (isPlaying) {
+      audio.pause();
+      setPlayingState(false);
+      updateTrackHighlight();
+    } else {
+      audio.playbackRate = getCurrentSpeed();
+      audio.play();
+      setPlayingState(true);
+      updateTrackHighlight();
+    }
+  });
+
+  document.getElementById('btnNext').addEventListener('click', function() {
+    if (currentSeg < segments.length - 1) {
+      playSegment(currentSeg + 1);
+    } else if (loopMode) {
+      playSegment(0);
+    }
+  });
+
+  document.getElementById('btnPrev').addEventListener('click', function() {
+    if (currentSeg > 0) {
+      playSegment(currentSeg - 1);
+    } else {
+      playSegment(0);
+    }
+  });
+
+  document.getElementById('btnLoop').addEventListener('click', function() {
+    loopMode = !loopMode;
+    this.classList.toggle('active', loopMode);
+  });
+
+  // Speed buttons
+  document.querySelectorAll('.speed-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.speed-btn').forEach(function(b) { b.classList.remove('active'); });
+      this.classList.add('active');
+      audio.playbackRate = parseFloat(this.dataset.speed);
+    });
+  });
+
+  // Progress bar seek
+  document.getElementById('progressBar').addEventListener('click', function(e) {
+    if (!audio.duration) return;
+    var rect = this.getBoundingClientRect();
+    var pct = (e.clientX - rect.left) / rect.width;
+    audio.currentTime = pct * audio.duration;
+  });
+
+  function esc(s) {
+    var d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+})();
+</script>
+</body>
+</html>
